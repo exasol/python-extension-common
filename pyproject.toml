@@ -3,7 +3,7 @@ name = "exasol-python-extension-common"
 version = "1.1.0"
 description = "A collection of common utilities for Exasol extensions."
 authors = [{ name = "Mikhail Beck", email = "mikhail.beck@exasol.com" }]
-requires-python = ">=3.11,<3.15"
+requires-python = ">=3.11.5,<3.15"
 readme = "README.md"
 license = "MIT"
 classifiers = [
@@ -28,7 +28,7 @@ slc-tool = ["exasol-script-languages-container-tool>=3, <5"]
 [dependency-groups]
 dev = [
     "pytest>=7.2.0,<10",
-    "exasol-toolbox>=12.0.0, <13",
+    "exasol-toolbox>=13.0.0, <14",
     "pytest-exasol-backend>=0.4.0,<2",
     "exasol-script-languages-container-tool>=3, <5",
 ]
