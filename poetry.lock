@@ -275,7 +275,7 @@ description = "Backport of CPython tarfile module"
 optional = false
 python-versions = ">=3.8"
 groups = ["dev"]
-markers = "platform_machine != \"ppc64le\" and platform_machine != \"s390x\" and python_version == \"3.11\""
+markers = "python_version < \"3.12\" and platform_machine != \"ppc64le\" and platform_machine != \"s390x\""
 files = [
     {file = "backports.tarfile-1.2.0-py3-none-any.whl", hash = "sha256:77e284d754527b01fb1e6fa8a1afe577858ebe4e9dad8919e34c862cb399bc34"},
     {file = "backports_tarfile-1.2.0.tar.gz", hash = "sha256:d75e02c268746e1b8144c278978b6e98e85de6ad16f8e4b0844a154557eca991"},
@@ -1208,7 +1208,7 @@ files = [
     {file = "deprecated-1.3.1-py2.py3-none-any.whl", hash = "sha256:597bfef186b6f60181535a29fbe44865ce137a5079f295b479886c82729d5f3f"},
     {file = "deprecated-1.3.1.tar.gz", hash = "sha256:b1b50e0ff0c1fddaa5708a2c6b0a6588bb09b892825ab2b214ac9ea9d92a5223"},
 ]
-markers = {main = "python_version == \"3.11\" and extra == \"slc-tool\"", dev = "python_version == \"3.11\""}
+markers = {main = "python_version < \"3.12\" and extra == \"slc-tool\"", dev = "python_version < \"3.12\""}
 
 [package.dependencies]
 wrapt = ">=1.10,<3"
@@ -1411,34 +1411,11 @@ simplejson = ">=3.16.0"
 
 [[package]]
 name = "exasol-saas-api"
-version = "2.10.0"
-description = "API enabling Python applications connecting to Exasol database SaaS instances and using their SaaS services"
-optional = false
-python-versions = "<3.15,>=3.10.0"
-groups = ["main", "dev"]
-markers = "python_version == \"3.11\""
-files = [
-    {file = "exasol_saas_api-2.10.0-py3-none-any.whl", hash = "sha256:966a4576d67f47113159892bacf9b14d9b87c9f18381bb400ab73bcb1be3c56e"},
-    {file = "exasol_saas_api-2.10.0.tar.gz", hash = "sha256:7fca048ebd85ff3983aa259262ba8cf2535b1a678ee116b6e1291b16d9e1e956"},
-]
-
-[package.dependencies]
-attrs = ">=22.2.0"
-httpx = ">=0.23.0"
-ifaddr = ">=0.2.0,<0.3.0"
-python-dateutil = ">=2.8.0,<3.0.0"
-requests = ">=2.32.4,<3.0.0"
-tenacity = ">=8,<10"
-types-requests = ">=2.31.0.6,<3.0.0.0"
-
-[[package]]
-name = "exasol-saas-api"
 version = "2.11.0"
 description = "API enabling Python applications connecting to Exasol database SaaS instances and using their SaaS services"
 optional = false
 python-versions = "<3.15,>=3.11.5"
 groups = ["main", "dev"]
-markers = "python_version >= \"3.12\""
 files = [
     {file = "exasol_saas_api-2.11.0-py3-none-any.whl", hash = "sha256:76ce8d459c838583173946a33f2ace6ec39826f9b8f108bc9fe32da15f3d7627"},
     {file = "exasol_saas_api-2.11.0.tar.gz", hash = "sha256:4b3c66b06015a907922cd44daed658c2beffd28306e68c711221e9ad19dab17a"},
@@ -1454,30 +1431,6 @@ types-requests = ">=2.31.0.6,<3"
 
 [[package]]
 name = "exasol-script-languages-container-tool"
-version = "4.4.0"
-description = "Script Languages Container Tool"
-optional = false
-python-versions = "<3.15,>=3.10"
-groups = ["main", "dev"]
-files = [
-    {file = "exasol_script_languages_container_tool-4.4.0-py3-none-any.whl", hash = "sha256:035140de5cdeb019f65c7d18a1aeac78fba9c4b9d1f2afa29ac64fe4df1893ee"},
-    {file = "exasol_script_languages_container_tool-4.4.0.tar.gz", hash = "sha256:ba4389ce8aafdca552bf599f2978d1034aee9699d46fb78f92cc1f4087cd754f"},
-]
-markers = {main = "python_version == \"3.11\" and extra == \"slc-tool\"", dev = "python_version == \"3.11\""}
-
-[package.dependencies]
-click = ">=8.2.1,<9"
-exasol-bucketfs = ">=2.1.0,<3"
-exasol-integration-test-docker-environment = ">=6.5.1,<7"
-exasol-script-languages-package-management = ">=1.0.0,<2"
-jsonschema = ">=4.23.0,<5"
-networkx = ">=3.3.0,<4"
-pandas = ">=2.2.3,<3"
-pydantic = ">=2.10.2,<3"
-tabulate = ">=0.9.0,<1"
-
-[[package]]
-name = "exasol-script-languages-container-tool"
 version = "4.5.0"
 description = "Script Languages Container Tool"
 optional = false
@@ -1487,7 +1440,7 @@ files = [
     {file = "exasol_script_languages_container_tool-4.5.0-py3-none-any.whl", hash = "sha256:95188916be4a0d6e8cf89fea536370b160be49b8ab1621f50386aecb44eed0f7"},
     {file = "exasol_script_languages_container_tool-4.5.0.tar.gz", hash = "sha256:ae57b081a52501901581ec6f7ee04124f892873d5a6b1fca67ddb06ad947fa54"},
 ]
-markers = {main = "python_version >= \"3.12\" and extra == \"slc-tool\"", dev = "python_version >= \"3.12\""}
+markers = {main = "extra == \"slc-tool\""}
 
 [package.dependencies]
 click = ">=8.2.1,<9"
@@ -1502,26 +1455,6 @@ tabulate = ">=0.9.0,<1"
 
 [[package]]
 name = "exasol-script-languages-package-management"
-version = "1.3.1"
-description = "This project provides a unified way of installing different packages from sources like conda, apt and PyPi"
-optional = false
-python-versions = "<3.15,>=3.10"
-groups = ["main", "dev"]
-files = [
-    {file = "exasol_script_languages_package_management-1.3.1-py3-none-any.whl", hash = "sha256:f8a38c8f024dfcb229c08d1de34894d0ab04057d4e513803a510a40531baa59a"},
-    {file = "exasol_script_languages_package_management-1.3.1.tar.gz", hash = "sha256:833ed226880474aa629b720acc1cc42ca7cc80b464da44b51fd38424ebfdc68b"},
-]
-markers = {main = "python_version == \"3.11\" and extra == \"slc-tool\"", dev = "python_version == \"3.11\""}
-
-[package.dependencies]
-click = ">=8.3.2,<9.0.0"
-jinja2 = ">=3.1.6,<4.0.0"
-pydantic = ">=2.13.3,<3.0.0"
-pyyaml = ">=6.0.3,<7.0.0"
-types-pyyaml = ">=6.0.12.20260408,<7.0.0.0"
-
-[[package]]
-name = "exasol-script-languages-package-management"
 version = "2.0.0"
 description = "This project provides a unified way of installing different packages from sources like conda, apt and PyPi"
 optional = false
@@ -1531,7 +1464,7 @@ files = [
     {file = "exasol_script_languages_package_management-2.0.0-py3-none-any.whl", hash = "sha256:657b4d561799bce7e60a87b94b359890e85de46a96ad7b1f7c51d6a4b34b58fa"},
     {file = "exasol_script_languages_package_management-2.0.0.tar.gz", hash = "sha256:ecf67c64a1a4782120646e25616d3b0682ea7a63cbfe3631d6416a9e5048a3fc"},
 ]
-markers = {main = "python_version >= \"3.12\" and extra == \"slc-tool\"", dev = "python_version >= \"3.12\""}
+markers = {main = "extra == \"slc-tool\""}
 
 [package.dependencies]
 click = ">=8.3.2,<9.0.0"
@@ -1542,14 +1475,14 @@ types-pyyaml = ">=6.0.12.20260408,<7.0.0.0"
 
 [[package]]
 name = "exasol-toolbox"
-version = "12.0.0"
+version = "13.0.0"
 description = "Your one-stop solution for managing all standard tasks and core workflows of your Python project."
 optional = false
-python-versions = "<4.0,>=3.11"
+python-versions = "<4.0,>=3.11.5"
 groups = ["dev"]
 files = [
-    {file = "exasol_toolbox-12.0.0-py3-none-any.whl", hash = "sha256:d92911a810f137f0bf6b893e235a26c59ee6ffb0f9fd649aa4221f088c5bbe0b"},
-    {file = "exasol_toolbox-12.0.0.tar.gz", hash = "sha256:82ace0500fa033755ac8350ba58862d25f511307a3b5a819fc6f49f3af0bf627"},
+    {file = "exasol_toolbox-13.0.0-py3-none-any.whl", hash = "sha256:77ed9a0cc2193db3490072ec0d9a1082488404b4ac796cbc33bf2ec3fab88395"},
+    {file = "exasol_toolbox-13.0.0.tar.gz", hash = "sha256:e60d4d5710440e24b5cb3dddc5c155b36acf8375827da1be8192886c0c6aa1d2"},
 ]
 
 [package.dependencies]
@@ -1869,19 +1802,6 @@ files = [
 all = ["coverage (>=7.10.0)", "hypothesis (>=6.141.1)", "mypy (>=1.11.2)", "pytest (>=8.3.2)", "ruff (>=0.16.0)", "ty (>=0.0.37)"]
 
 [[package]]
-name = "ifaddr"
-version = "0.2.0"
-description = "Cross-platform network interface and IP address enumeration library"
-optional = false
-python-versions = "*"
-groups = ["main", "dev"]
-markers = "python_version == \"3.11\""
-files = [
-    {file = "ifaddr-0.2.0-py3-none-any.whl", hash = "sha256:085e0305cfe6f16ab12d72e2024030f5d52674afad6911bb1eee207177b8a748"},
-    {file = "ifaddr-0.2.0.tar.gz", hash = "sha256:cc0cbfcaabf765d44595825fb96a99bb12c79716b73b44330ea38ee2b0c4aed4"},
-]
-
-[[package]]
 name = "imagesize"
 version = "2.0.1"
 description = "Get image size from headers (BMP/PNG/JPEG/JPEG2000/GIF/TIFF/SVG/Netpbm/WebP/AVIF/HEIC/HEIF)"
@@ -1900,7 +1820,7 @@ description = "Read metadata from Python packages"
 optional = false
 python-versions = ">=3.11"
 groups = ["dev"]
-markers = "platform_machine != \"ppc64le\" and platform_machine != \"s390x\" and python_version == \"3.11\""
+markers = "python_version < \"3.12\" and platform_machine != \"ppc64le\" and platform_machine != \"s390x\""
 files = [
     {file = "importlib_metadata-10.2.0-py3-none-any.whl", hash = "sha256:c7a4bf1c7479601f6b8e437cfc14f4f77028ba62a8f34ae95cd93d9774dfba51"},
     {file = "importlib_metadata-10.2.0.tar.gz", hash = "sha256:9413a2029fd9ca5669d27f1386071bbfe3c7ebca0545692ec975088241fe1d79"},
@@ -2250,7 +2170,7 @@ description = "A context manager for portable, opt-in lazy imports"
 optional = false
 python-versions = ">=3.11"
 groups = ["dev"]
-markers = "platform_machine != \"ppc64le\" and platform_machine != \"s390x\" and python_version == \"3.11\""
+markers = "python_version < \"3.12\" and platform_machine != \"ppc64le\" and platform_machine != \"s390x\""
 files = [
     {file = "lazy_importer-0.1.0-py3-none-any.whl", hash = "sha256:bd93fab7bef18e842eea02b839410954d37889140dc64ca4d9680aec6880c739"},
     {file = "lazy_importer-0.1.0.tar.gz", hash = "sha256:b2e296716ce015c0cd80e57b940e52727c5b934b34b8656d5ce06bdd0ee5fbdd"},
@@ -3175,7 +3095,7 @@ files = [
     {file = "networkx-3.6.1-py3-none-any.whl", hash = "sha256:d47fbf302e7d9cbbb9e2555a0d267983d2aa476bac30e90dfbe5669bd57f3762"},
     {file = "networkx-3.6.1.tar.gz", hash = "sha256:26b7c357accc0c8cde558ad486283728b65b6a95d85ee1cd66bafab4c8168509"},
 ]
-markers = {main = "python_version == \"3.11\" and extra == \"slc-tool\"", dev = "python_version == \"3.11\""}
+markers = {main = "python_version < \"3.12\" and extra == \"slc-tool\"", dev = "python_version < \"3.12\""}
 
 [package.extras]
 benchmarking = ["asv", "virtualenv"]
@@ -3376,7 +3296,7 @@ files = [
     {file = "numpy-2.4.6-pp311-pypy311_pp73-win_amd64.whl", hash = "sha256:2803abfebfc990042cd494d8ce2d5f82e9d847af6d35ec486923aa19dbad5e73"},
     {file = "numpy-2.4.6.tar.gz", hash = "sha256:f3a3570c4a2a16746ac2c31a7c7c7b0c186b95ce902e33db6f28094ed7387dda"},
 ]
-markers = {main = "python_version == \"3.11\" and extra == \"slc-tool\"", dev = "python_version == \"3.11\""}
+markers = {main = "extra == \"slc-tool\" and python_version == \"3.11\"", dev = "python_version == \"3.11\""}
 
 [[package]]
 name = "numpy"
@@ -5212,25 +5132,11 @@ files = [
 
 [[package]]
 name = "soupsieve"
-version = "2.10"
-description = "A modern CSS selector implementation for Beautiful Soup."
-optional = false
-python-versions = ">=3.10"
-groups = ["dev"]
-markers = "python_version == \"3.11\""
-files = [
-    {file = "soupsieve-2.10-py3-none-any.whl", hash = "sha256:8596eb8967d744174820280fa62b4542a2e955bfaccca73ed8a13c6eb8e9b502"},
-    {file = "soupsieve-2.10.tar.gz", hash = "sha256:49e9380d7d2905463583bafe285e818c7366a9ed7b3aee221c1ac79c905d8bc0"},
-]
-
-[[package]]
-name = "soupsieve"
 version = "4.1.4"
 description = "A modern CSS selector implementation for Beautiful Soup."
 optional = false
 python-versions = ">=3.11.5"
 groups = ["dev"]
-markers = "python_version >= \"3.12\""
 files = [
     {file = "soupsieve-4.1.4-py3-none-any.whl", hash = "sha256:03bbb16915c1e13a4746fdc84a97e5999888aae3208516604d7bfc786aba0aef"},
     {file = "soupsieve-4.1.4.tar.gz", hash = "sha256:9f12cb9fabef3bbde8eea07539412512960fe2320d67834b3c5be71d9aea522f"},
@@ -6248,7 +6154,7 @@ description = "Backport of pathlib-compatible object wrapper for zip files"
 optional = false
 python-versions = ">=3.10"
 groups = ["dev"]
-markers = "platform_machine != \"ppc64le\" and platform_machine != \"s390x\" and python_version == \"3.11\""
+markers = "python_version < \"3.12\" and platform_machine != \"ppc64le\" and platform_machine != \"s390x\""
 files = [
     {file = "zipp-4.1.2-py3-none-any.whl", hash = "sha256:b30cb6cd253122169c47de245ca24a86bac2a5d3802ba15bf7ba6414eb9e144d"},
     {file = "zipp-4.1.2.tar.gz", hash = "sha256:cf474b90b07ea932637e17c6b9479de2b2882900b0d311bdaf4f5c000a15a97f"},
@@ -6289,5 +6195,5 @@ slc-tool = ["exasol-script-languages-container-tool"]
 
 [metadata]
 lock-version = "2.1"
-python-versions = ">=3.11,<3.15"
-content-hash = "eb41bbe5c70514bbe938ef96827840d7f158a6e9421490213b237f967b1deb30"
+python-versions = ">=3.11.5,<3.15"
+content-hash = "2af8e7996409675aff8e4b36b57bdc1942dd4dc90087e33827fedb83887fcfa8"
