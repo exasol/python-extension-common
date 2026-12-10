@@ -2,7 +2,7 @@
 
 ## Summary
 
-This release updates the SLC Docker image used as base in PEC's Dockerfile to the latest version 3.1.0 avilable on Docker hub.
+This release updates the SLC Docker image used as base in PEC's Dockerfile to the latest version 3.1.0 available on Docker hub.
 
 ## Refactorings
 
