@@ -2,7 +2,7 @@
 
 ## Summary
 
-This release releases the dependency declarations for pyexasol to support pyexasol version 4.
+This release widens the dependency declarations for pyexasol to support pyexasol version 4.
 
 ## Refactoring
 
